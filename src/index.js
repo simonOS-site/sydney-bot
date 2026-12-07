@@ -83,9 +83,17 @@ async function command(interaction, env) {
   if (name === "promote") return {
     type: 9, data: { custom_id: "promotion_modal", title: "Promotion announcement", components: [
       { type: 1, components: [{ type: 4, custom_id: "heading", label: "Announcement heading", style: 1, min_length: 3, max_length: 100, required: true, placeholder: "Promotion announcement" }] },
-      { type: 1, components: [{ type: 4, custom_id: "message", label: "Announcement text", style: 2, min_length: 5, max_length: 4000, required: true, placeholder: "Write the announcement..." }] }
+      { type: 1, components: [{ type: 4, custom_id: "message", label: "Announcement text", style: 2, min_length: 5, max_length: 4000, required: true, placeholder: "Write the announcement..." }] },
+      { type: 1, components: [{ type: 4, custom_id: "ping", label: "Optional ping (@user or @role)", style: 1, max_length: 100, required: false, placeholder: "e.g. <@123...> or <@&123...>" }] }
     ]}
   };
+
+  if (name === "say") {
+    const message = String(o.message?.value || "").trim();
+    if (!message || message.length > 2000) return ephemeral("Message must be between 1 and 2000 characters.");
+    await post(env, interaction.channel_id, { content: message, allowed_mentions: { parse: ["users", "roles"] } });
+    return ephemeral("Message posted as Sydney RP Bot.");
+  }
 
   if (name === "user") {
     const id = o.member?.value, nick = String(o.nickname?.value || "").trim();
@@ -152,9 +160,10 @@ async function modal(interaction, env) {
   if (!isAdministrator(interaction)) return ephemeral("Only server administrators can publish promotions.");
   const channel = interaction.channel_id;
   if (!channel) return ephemeral("Could not determine the channel where the command was run.");
-  const f = modalFields(interaction), heading = (f.heading || "Promotion announcement").trim(), message = (f.message || "").trim();
+  const f = modalFields(interaction), heading = (f.heading || "Promotion announcement").trim(), message = (f.message || "").trim(), ping = (f.ping || "").trim();
   if (!message) return ephemeral("Announcement text cannot be empty.");
-  await post(env, channel, { embeds: [brand(heading, message, env, cfg)], allowed_mentions: { parse: [] } });
+  if (ping && !/^(<@!?\\d{17,20}>|<@&\\d{17,20}>)$/.test(ping)) return ephemeral("Ping must be one user mention or one role mention. Use the actual Discord mention.");
+  await post(env, channel, { ...(ping ? { content: ping } : {}), embeds: [brand(heading, message, env, cfg)], allowed_mentions: { parse: [], users: ping.startsWith("<@") && !ping.startsWith("<@&") ? [ping.replace(/\\D/g, "")] : [], roles: ping.startsWith("<@&") ? [ping.replace(/\\D/g, "")] : [] } });
   return ephemeral("Promotion announcement published.");
 }
 
