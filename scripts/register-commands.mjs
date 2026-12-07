@@ -9,6 +9,7 @@ const member = { type: 6, name: "member", description: "Server member", required
 const reason = { type: 3, name: "reason", description: "Reason for this action", required: false, max_length: 400 };
 const commands = [
   { name: "promote", description: "Create a professional promotion announcement" },
+  { name: "say", description: "Post a normal message as Sydney RP Bot", options: [{ type: 3, name: "message", description: "Message to post (user and role mentions supported)", required: true, max_length: 2000 }] },
   { name: "user", description: "Change a member's server nickname or callsign", options: [member, { type: 3, name: "nickname", description: "New server nickname", required: true, max_length: 32 }] },
   { name: "startup", description: "Start a session start-up vote", options: [{ type: 4, name: "target", description: "Votes required", required: true, min_value: 1, max_value: 1000 }] },
   { name: "shutdown", description: "Post a session shutdown announcement", options: [{ type: 3, name: "message", description: "Optional shutdown message", required: false, max_length: 1500 }] },
