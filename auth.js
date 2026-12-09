@@ -16,7 +16,7 @@ function showLogin(message="Sign in with Discord to access the Sydney Bot dashbo
   if(!loginGate){
     loginGate=document.createElement("main");
     loginGate.className="login-gate";
-    loginGate.innerHTML='<section class="login-card"><div class="brand-mark"><img src="/assets/sydney-logo.png" alt="Sydney Bot"></div><h1>Sydney Bot</h1><p></p><a href="/api/auth/login">Continue with Discord ↗</a></section>';
+    loginGate.innerHTML='<section class="login-card"><div class="login-logo"><img src="/assets/sydney-logo.png" alt="Sydney Bot"></div><div class="login-eyebrow">SYDNEY BOT</div><h1>Sydney Bot</h1><p></p><a class="login-button" href="/api/auth/login">Continue with Discord <span>↗</span></a></section>';
     document.body.appendChild(loginGate);
   }
   loginGate.querySelector("p").textContent=message;
