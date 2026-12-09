@@ -143,3 +143,6 @@ nav a.active .nav-icon,nav a:hover .nav-icon{color:#b2bbff}
 .brand-mark img{width:100%;height:100%;object-fit:contain}
 .hero-mark{width:35px;height:35px;flex:0 0 35px;overflow:hidden}
 .hero-mark img{width:100%;height:100%;object-fit:contain}
+
+/* Respect the HTML hidden attribute for fallback avatars and menus. */
+[hidden]{display:none!important}
