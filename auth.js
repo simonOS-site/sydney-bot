@@ -1,4 +1,5 @@
 const $=id=>document.getElementById(id);
+let loginGate;
 
 async function signOut(){
   try{
@@ -9,42 +10,42 @@ async function signOut(){
 }
 
 function showLogin(message="Sign in with Discord to access the Sydney Bot dashboard.") {
-  document.body.classList.remove("auth-pending","authenticated");
+  document.body.classList.remove("authenticated");
+  document.body.classList.add("login-visible");
   document.title="Sign in | Sydney Bot";
-  document.body.innerHTML='<main class="login-gate"><section class="login-card"><div class="brand-mark"><img src="/assets/sydney-logo.png" alt="Sydney Bot"></div><h1>Sydney Bot</h1><p>'+message+'</p><a href="/api/auth/login">Continue with Discord ↗</a></section></main>';
+  if(!loginGate){
+    loginGate=document.createElement("main");
+    loginGate.className="login-gate";
+    loginGate.innerHTML='<section class="login-card"><div class="brand-mark"><img src="/assets/sydney-logo.png" alt="Sydney Bot"></div><h1>Sydney Bot</h1><p></p><a href="/api/auth/login">Continue with Discord ↗</a></section>';
+    document.body.appendChild(loginGate);
+  }
+  loginGate.querySelector("p").textContent=message;
 }
 
 function showRestricted(){
-  document.body.classList.remove("auth-pending","authenticated");
-  document.title="Access restricted | Sydney Bot";
-  document.body.innerHTML='<main class="login-gate"><section class="login-card"><div class="brand-mark"><img src="/assets/sydney-logo.png" alt="Sydney Bot"></div><h1>Access restricted</h1><p>You need Administrator permission in the Sydney Discord server to use this dashboard.</p><button id="restrictedSignOut" type="button">Sign out</button></section></main>';
-  document.getElementById("restrictedSignOut")?.addEventListener("click",signOut);
+  showLogin("Your Discord account does not have Administrator permission in the Sydney server. Sign in with an authorised account to continue.");
 }
 
 async function auth(){
-  document.body.classList.add("auth-pending");
-  document.body.classList.remove("authenticated");
+  // Show the login action immediately, then upgrade to the dashboard only
+  // after the server has confirmed the session and administrator permission.
+  showLogin();
   const controller=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),12000);
   try{
-    let response;
-    try{
-      response=await fetch("/api/auth/me",{
-        credentials:"same-origin",
-        cache:"no-store",
-        signal:controller.signal
-      });
-    }finally{
-      clearTimeout(timeout);
-    }
+    const response=await fetch("/api/auth/me",{
+      credentials:"same-origin",
+      cache:"no-store",
+      signal:controller.signal
+    });
+    clearTimeout(timeout);
     const data=await response.json().catch(()=>({}));
     if(data.authenticated===true&&data.has_access===false){
       showRestricted();
       return;
     }
     if(!response.ok||data.authenticated!==true||data.has_access!==true||!data.user||!data.user.username){
-      showLogin();
-      return;
+      return; // Unauthenticated visitors remain on the login page.
     }
 
     if($("username"))$("username").textContent=data.user.display_name||data.user.username;
@@ -62,15 +63,18 @@ async function auth(){
       $("authButton").onclick=event=>{event.preventDefault();signOut()};
     }
 
-    document.body.classList.remove("auth-pending");
+    loginGate?.remove();
+    loginGate=null;
+    document.body.classList.remove("auth-pending","login-visible");
     document.body.classList.add("authenticated");
     window.dispatchEvent(new Event("sydney-auth-ready"));
   }catch(error){
     clearTimeout(timeout);
     console.error("Sydney Bot authentication failed:",error);
-    showLogin(error.name==="AbortError"
-      ?"Discord sign-in is taking too long. Please try again."
-      :"Sydney Bot couldn't verify your Discord sign-in. Please try signing in again.");
+    const paragraph=loginGate?.querySelector("p");
+    if(paragraph)paragraph.textContent=error.name==="AbortError"
+      ?"Couldn't verify your Discord session in time. You can try signing in again."
+      :"Couldn't verify your Discord session. Please try signing in again.";
   }
 }
 
