@@ -271,3 +271,7 @@ body[data-page="overview"] .toast{z-index:60}
  body[data-page="overview"] .hero-copy h1{font-size:22px}
  body[data-page="overview"] .overview-grid{grid-template-columns:1fr}
 }
+
+/* Fail closed for the new AV-style shell until Sydney auth.js confirms access. */
+body.auth-pending .app-shell,body:not(.authenticated) .app-shell{display:none!important}
+body.auth-pending .login-gate{display:grid}
