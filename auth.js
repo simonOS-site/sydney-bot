@@ -4,7 +4,7 @@ const compactLayout=(()=>{try{return localStorage.getItem("sydneybot-compact")==
 document.documentElement.dataset.theme=savedTheme==="system"?(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):savedTheme;
 document.documentElement.dataset.accent=savedAccent;
 if(compactLayout)document.body.classList.add("compact-layout");
-const $=id=>document.getElementById(id);
+function currentPageTitle(){const p=location.pathname.replace(/\\/$/,"").split("/").pop().replace(/\\.html$/i,"");const names={overview:"Overview",embeds:"Embeds",commands:"Bot commands",settings:"Settings"};return "Sydney Bot | "+(names[p]||"Dashboard");}\nconst $=id=>document.getElementById(id);
 let loginGate=document.getElementById('loginGate');
 
 async function signOut(){
@@ -18,7 +18,7 @@ async function signOut(){
 function showLogin(message="Sign in with Discord to access the Sydney Bot dashboard.") {
   document.body.classList.remove("authenticated","auth-pending");
   document.body.classList.add("login-visible");
-  document.title="Sydney Bot | Sign in";
+  document.title=currentPageTitle();
   if(!loginGate){
     loginGate=document.createElement("main");
     loginGate.className="login-gate";
@@ -81,7 +81,7 @@ async function auth(){
     loginGate=null;
     document.body.classList.remove("auth-pending","login-visible");
     document.body.classList.add("authenticated");
-    document.title="Sydney Bot | Dashboard";
+    document.title=currentPageTitle();
     if(location.search.includes("auth="))history.replaceState({},document.title,location.pathname);
     window.dispatchEvent(new Event("sydney-auth-ready"));
   }catch(error){
