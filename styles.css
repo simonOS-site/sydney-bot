@@ -133,3 +133,13 @@ nav a.active,nav a:hover{background:rgba(88,101,242,.14);color:#b2bbff;box-shado
 .top-actions{display:flex;align-items:center;gap:14px}
 .secure-label{font-size:9px;letter-spacing:.8px;color:#9cb2c7;display:flex;align-items:center;gap:7px}
 .secure-label i{width:6px;height:6px;border-radius:50%;background:#58d69a}
+
+
+/* Match AV's full-size navigation glyphs and icon spacing. */
+nav a{font-size:12px}
+nav a .nav-icon{width:18px;flex:0 0 18px;text-align:center;font-size:17px;line-height:1;color:#8299af}
+nav a.active .nav-icon,nav a:hover .nav-icon{color:#b2bbff}
+.brand-mark{width:43px;height:43px;flex:0 0 43px;overflow:hidden}
+.brand-mark img{width:100%;height:100%;object-fit:contain}
+.hero-mark{width:35px;height:35px;flex:0 0 35px;overflow:hidden}
+.hero-mark img{width:100%;height:100%;object-fit:contain}
