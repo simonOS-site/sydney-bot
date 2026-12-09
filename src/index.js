@@ -42,7 +42,7 @@ async function discord(env, path, method = "GET", body) {
   const raw = await res.text();
   const data = raw ? JSON.parse(raw) : null;
   if (!res.ok) throw new Error(data?.message || "Discord API error " + res.status);
-  if (method === "POST" && /^\\/channels\\/\\d{17,20}\\/messages$/.test(path) && data?.id && env.DB) {
+  if (method === "POST" && path.startsWith("/channels/") && path.endsWith("/messages") && /^[0-9]{17,20}$/.test(path.split("/")[2]) && data?.id && env.DB) {
     try {
       await env.DB.prepare("CREATE TABLE IF NOT EXISTS bot_message_logs (message_id TEXT PRIMARY KEY, bot TEXT NOT NULL, guild_id TEXT, guild_name TEXT, channel_id TEXT, channel_name TEXT, author_id TEXT, author_username TEXT, message_content TEXT, embeds_json TEXT, source TEXT, created_at TEXT NOT NULL)").run();
       const channelId = path.split("/")[2];
