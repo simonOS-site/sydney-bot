@@ -1,1 +1,21 @@
-import {json,readSession,refresh,discordUser} from "../_auth.js";const ADMIN=8n;export async function onRequestGet({request,env}){try{let s=await readSession(request,env.SESSION_SECRET);if(!s)return json({authenticated:false},401);s=await refresh(s,env);let guilds=await discordUser("/users/@me/guilds",s.access_token),allowed=[];if(env.DISCORD_BOT_TOKEN){for(let g of guilds){let admin=false;try{admin=(BigInt(g.permissions||"0")&ADMIN)===ADMIN}catch{}if(!admin)continue;let r=await fetch("https://discord.com/api/v10/guilds/"+g.id,{headers:{Authorization:"Bot "+env.DISCORD_BOT_TOKEN}});if(r.ok)allowed.push({id:g.id,name:g.name,icon:g.icon})}}return json({authenticated:true,user:{username:s.user.username,display_name:s.user.global_name||s.user.username,avatar:s.user.avatar?"https://cdn.discordapp.com/avatars/"+s.user.id+"/"+s.user.avatar+".png?size=128":null},guilds:allowed})}catch(e){return json({error:e.message},502)}}
+import {json,readSession,refresh} from "../_auth.js";
+
+export async function onRequestGet({request,env}){
+  try{
+    let session=await readSession(request,env.SESSION_SECRET);
+    if(!session)return json({authenticated:false},401);
+    session=await refresh(session,env);
+    return json({
+      authenticated:true,
+      user:{
+        username:session.user.username,
+        display_name:session.user.global_name||session.user.username,
+        avatar:session.user.avatar
+          ?"https://cdn.discordapp.com/avatars/"+session.user.id+"/"+session.user.avatar+".png?size=128"
+          :null
+      }
+    });
+  }catch(error){
+    return json({authenticated:false,error:error.message},401);
+  }
+}
