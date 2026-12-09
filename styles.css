@@ -18,3 +18,98 @@
 .profile-dropdown>small{font-size:9px;color:#91a7bc}
 .profile-dropdown>button{margin-top:7px;width:100%;text-align:left;border:1px solid rgba(224,82,82,.3);background:rgba(224,82,82,.1);color:#ff938e;border-radius:6px;padding:8px 9px;font-size:10px;font-weight:700;cursor:pointer}
 .profile-dropdown>button:hover{background:rgba(224,82,82,.2)}
+
+
+/* Shared dashboard design system: aligned with AV Bot while retaining Sydney blue. */
+:root{
+  --dashboard-accent:#5865f2;
+  --dashboard-accent-soft:rgba(88,101,242,.14);
+}
+.sidebar{
+  width:258px;
+  padding:25px 17px 15px;
+}
+.brand{padding:0 7px 30px;gap:12px}
+.brand-mark{width:43px;height:43px;border-radius:10px;box-shadow:none}
+.brand b{font:800 18px Manrope,sans-serif;letter-spacing:-.5px}
+.brand small{font-size:9px;letter-spacing:1.15px;font-weight:700}
+.label{padding-left:9px;padding-bottom:11px}
+.guild-box{padding:10px;gap:10px;border-radius:10px}
+.guild-icon{width:34px;height:34px;border-radius:8px}
+.nav-label{padding-top:31px}
+nav{gap:5px}
+nav a{height:42px;padding:0 11px;gap:12px;font-size:12px;font-weight:600}
+nav a.active,nav a:hover{background:rgba(88,101,242,.14);color:#b2bbff;box-shadow:inset 2px 0 #7181ff}
+.side-note{border-radius:9px;margin-bottom:17px}
+.user-row{padding:14px 38px 0 3px;gap:9px}
+.user-row img,.user-initial{width:32px;height:32px;border-radius:9px}
+.user-row b{font-size:11px}
+.user-row small{font-size:9px}
+.profile-actions{top:14px;right:0}
+.main,main{margin-left:258px}
+.topbar{height:66px;padding:0 38px}
+.topbar small{font-size:10px;letter-spacing:.4px}
+.topbar b{font-size:11px;font-weight:600}
+.login{padding:9px 13px;border-radius:7px;font-size:10px;box-shadow:0 5px 16px rgba(88,101,242,.16)}
+.content{max-width:1600px;padding:30px 38px 42px}
+.hero{height:176px;min-height:176px;padding:28px 30px;border-radius:14px;margin-bottom:31px}
+.eyebrow{font-size:9px;letter-spacing:1.6px}
+.hero h1{font:800 27px Manrope,sans-serif;letter-spacing:-.8px;margin:11px 0 7px}
+.hero p{font-size:12px}
+.hero-chip{right:27px;padding:9px 13px;border-radius:9px}
+.hero-mark{width:35px;height:35px;border-radius:9px;box-shadow:none}
+.heading{margin-bottom:18px}
+.heading>div>small{font-size:9px;letter-spacing:1.4px}
+.heading h2{font:700 21px Manrope,sans-serif;letter-spacing:-.4px;margin:0 0 5px}
+.heading p{font-size:11px}
+.actions{gap:8px}
+.quiet,.outline{height:36px;padding:0 13px;border-radius:7px;font-size:10px}
+.grid{grid-template-columns:minmax(440px,1.1fr) minmax(340px,.9fr);gap:18px}
+.right{gap:15px}
+.panel{border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.12)}
+.panel-head{padding:17px 19px;gap:11px}
+.panel-icon{width:29px;height:29px;border-radius:8px;background:rgba(88,101,242,.14);color:#aab4ff;font-size:14px}
+.panel-head b{font:700 12px Manrope,sans-serif}
+.panel-head small{font-size:9px}
+.panel-head em{font-size:8px;padding:5px 7px;border-radius:4px}
+.form-section{padding:16px 19px}
+.form-section label,.publish-body label{font-size:9px;letter-spacing:.8px}
+.form-section input:not([type=color]):not([type=checkbox]),.form-section textarea,.publish-body select{
+  border-radius:7px;padding:10px 11px;font-size:11px;
+}
+.form-section textarea{line-height:1.6;min-height:120px}
+.two{gap:10px}
+.preview-surface{padding:17px}
+.bot-line{margin-bottom:10px}
+.bot-avatar{width:31px;height:31px;border-radius:9px}
+.embed{border-radius:4px;padding:13px 14px;font-size:11px}
+.publish-body{padding:16px 19px}
+.publish-body select{height:39px}
+.send{height:38px;border-radius:7px}
+.command{padding:12px 19px}
+.command code{border-radius:5px}
+@media(max-width:1050px){
+  .grid{grid-template-columns:1fr}
+  .right{grid-template-columns:1fr 1fr}
+  .right>.panel:first-child{grid-column:1/-1}
+}
+@media(max-width:760px){
+  .sidebar{position:relative;width:100%;height:auto;padding:12px 15px;display:flex;flex-direction:row;align-items:center;justify-content:space-between}
+  .brand{padding:0;gap:11px}
+  .brand-copy,.sidebar>.label,.guild-box,.nav-label,nav,.side-bottom{display:none}
+  .main,main{margin:0}
+  .topbar{height:60px;padding:0 15px}
+  .content{padding:17px 12px 30px}
+  .hero{height:auto;min-height:155px;padding:20px;border-radius:12px}
+  .hero-chip{display:none}
+  .hero h1{font-size:22px}
+  .hero p{font-size:10px}
+  .heading{align-items:flex-start;flex-direction:column;gap:12px}
+  .actions{width:100%}
+  .actions button{flex:1}
+  .grid,.right{grid-template-columns:1fr}
+  .right>.panel:first-child{grid-column:auto}
+  .two{grid-template-columns:1fr}
+  .p-fields{grid-template-columns:1fr}
+  .p-field.full{grid-column:auto}
+}
