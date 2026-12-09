@@ -1,12 +1,86 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09182b"><title>Sydney Bot | Overview</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="icon" type="image/png" href="/assets/sydney-logo.png"><link rel="stylesheet" href="/styles.css"></head>
-<body class="auth-pending"><div class="shell" id="app">
-<aside class="sidebar"><a class="brand" href="/overview"><span class="brand-mark"><img src="/assets/sydney-logo.png" alt="Sydney Bot"></span><span><b>Sydney Bot</b><small>DASHBOARD</small></span></a><div class="label">WORKSPACE</div><div class="guild-box"><span class="guild-icon">S</span><span><b>Sydney server</b><small>Fixed server workspace</small></span><span class="online"></span></div><div class="label nav-label">MANAGEMENT</div><nav><a class="active" href="/overview"><span class="nav-icon">⌂</span><span>Overview</span></a><a href="/embeds"><span class="nav-icon">▤</span><span>Embeds</span></a><a  href="/commands"><span class="nav-icon">⌘</span><span>Bot commands</span></a><a  href="/settings"><span class="nav-icon">⚙</span><span>Settings</span></a></nav><div class="side-bottom"><div class="user-row"><img id="avatar" alt="" hidden><span class="user-initial" id="userInitial">S</span><span><b id="username">Not signed in</b><small id="userTag">Connect Discord</small></span><div class="profile-actions"><button class="profile-menu" id="profileMenuButton" type="button" aria-label="Open profile menu" aria-expanded="false">•••</button><div class="profile-dropdown" id="profileDropdown" hidden><div class="profile-dropdown-heading">SIGNED IN AS</div><strong id="profileMenuName">Discord user</strong><small id="profileMenuTag">@username</small><button id="profileSignOut" type="button">Sign out</button></div></div></div></div></aside>
-<main><header class="topbar"><div class="topbar-title"><span>SYDNEY BOT</span><b>/</b><strong>Overview</strong></div><a class="login" id="authButton" href="/api/auth/login">Login with Discord ↗</a></header>
-<div class="content"><section class="hero" id="overview"><div><span class="eyebrow">SYDNEY BOT DASHBOARD</span><h1>Good to have you here.</h1><p>Manage announcements and bot tools for your Sydney server.</p></div><div class="hero-chip"><span class="hero-mark"><img src="/assets/sydney-logo.png" alt="Sydney Bot"></span><span><b>Sydney server</b><small>DISCORD WORKSPACE</small></span></div></section>
-<div class="heading"><div><small>WORKSPACE</small><h2>Dashboard overview</h2><p>Choose an area to get started.</p></div></div>
-<div class="grid">
-<a class="panel command" href="/embeds"><code>▤ Embeds</code><span>Create and publish rich embeds to your Sydney Discord server.</span></a>
-<a class="panel command" href="/commands"><code>⌘ Commands</code><span>View the slash commands available in your server.</span></a>
-<a class="panel command" href="/settings"><code>⚙ Settings</code><span>Personalise your dashboard and embed defaults.</span></a>
-</div></div></main></div><div class="toast" id="toast"></div><script src="/auth.js"></script></body></html>
+<html lang="en" data-theme="dark" data-accent="blue">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09182b">
+<title>Sydney Bot | Overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="/assets/sydney-logo.png">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body class="auth-pending" data-page="overview">
+<div class="app-shell">
+<aside class="sidebar">
+<a class="brand" href="/overview" aria-label="Sydney Bot home">
+<img src="/assets/sydney-logo.png" alt="Sydney Bot" class="brand-logo">
+<span class="brand-copy"><strong>Sydney Bot</strong><small>SYDNEY SERVER</small></span>
+</a>
+<div class="workspace-label">WORKSPACE</div>
+<div class="server-card">
+<img src="/assets/sydney-logo.png" alt="Sydney server" class="server-logo">
+<span class="server-copy"><strong>Sydney server</strong><small>Fixed server workspace</small></span>
+<span class="connected-dot"></span>
+</div>
+<div class="nav-label">CONTROL PANEL</div>
+<nav class="nav-list" aria-label="Main navigation">
+<a class="nav-item active" href="/overview"><span class="nav-icon">⌂</span><span>Overview</span></a>
+<a class="nav-item" href="/embeds"><span class="nav-icon">▤</span><span>Embeds</span></a>
+<a class="nav-item" href="/commands"><span class="nav-icon">⌘</span><span>Bot commands</span></a>
+<a class="nav-item" href="/settings"><span class="nav-icon">⚙</span><span>Settings</span></a>
+</nav>
+<div class="sidebar-bottom">
+<div class="profile-row">
+<img class="profile-avatar-image" id="avatar" alt="" hidden>
+<span class="user-initial" id="userInitial">S</span>
+<div class="profile-copy"><strong id="username">Not signed in</strong><small id="userTag">Connect Discord</small></div>
+<div class="profile-actions">
+<button class="profile-menu" id="profileMenuButton" type="button" aria-label="Open profile menu" aria-expanded="false">•••</button>
+<div class="profile-dropdown" id="profileDropdown" hidden>
+<div class="profile-dropdown-heading">SIGNED IN AS</div>
+<strong id="profileMenuName">Discord user</strong><small id="profileMenuTag">@username</small>
+<button id="profileSignOut" type="button">Sign out</button>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<main class="main">
+<header class="topbar">
+<div class="topbar-title"><span>SYDNEY BOT</span><b>/</b><strong>Overview</strong></div>
+<div class="top-actions">
+<span class="secure-label"><i></i> PRIVATE WORKSPACE</span>
+<a class="discord-login" id="authButton" href="/api/auth/login">Login with Discord ↗</a>
+<img class="top-avatar" id="topAvatar" alt="" hidden>
+<div class="top-avatar-fallback" id="topAvatarFallback" hidden>SY</div>
+</div>
+</header>
+<section class="page-content">
+<div class="hero-banner">
+<div class="hero-copy">
+<div class="eyebrow"><span></span> SYDNEY BOT DASHBOARD</div>
+<h1>Good to have you here.</h1>
+<p>Manage announcements and bot tools for your Sydney server.</p>
+</div>
+<div class="hero-server">
+<img src="/assets/sydney-logo.png" alt="Sydney Bot logo">
+<span><strong>Sydney server</strong><small>DISCORD WORKSPACE</small></span>
+</div>
+</div>
+<div class="section-heading">
+<div><div class="section-kicker">WORKSPACE</div><h2>Control panel</h2><p>Choose an area to get started.</p></div>
+</div>
+<div class="overview-grid">
+<a class="overview-card" href="/embeds"><span class="overview-icon">▤</span><div><h3>Embeds</h3><p>Create and publish rich embeds to your Sydney Discord server.</p><b>Open embed builder →</b></div></a>
+<a class="overview-card" href="/commands"><span class="overview-icon">⌘</span><div><h3>Bot commands</h3><p>View the slash commands available in your server.</p><b>View commands →</b></div></a>
+<a class="overview-card" href="/settings"><span class="overview-icon">⚙</span><div><h3>Settings</h3><p>Personalise your dashboard, theme and embed defaults.</p><b>Open settings →</b></div></a>
+</div>
+</section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</main>
+</div>
+<script src="/auth.js?v=20261209-3"></script>
+</body>
+</html>
