@@ -1,3 +1,9 @@
+const savedTheme=(()=>{try{return localStorage.getItem("sydneybot-theme")||"dark"}catch{return "dark"}})();
+const savedAccent=(()=>{try{return localStorage.getItem("sydneybot-accent")||"blue"}catch{return "blue"}})();
+const compactLayout=(()=>{try{return localStorage.getItem("sydneybot-compact")==="true"}catch{return false}})();
+document.documentElement.dataset.theme=savedTheme==="system"?(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):savedTheme;
+document.documentElement.dataset.accent=savedAccent;
+if(compactLayout)document.body.classList.add("compact-layout");
 const $=id=>document.getElementById(id);
 let loginGate=document.getElementById('loginGate');
 
