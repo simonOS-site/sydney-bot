@@ -5,7 +5,7 @@ document.documentElement.dataset.theme=savedTheme==="system"?(window.matchMedia(
 document.documentElement.dataset.accent=savedAccent;
 if(compactLayout)document.body.classList.add("compact-layout");
 function currentPageTitle(){const p=location.pathname.replace(/\/+$/, "").split("/").pop().replace(/\.html$/i, "");const names={overview:"Overview",embeds:"Embeds",commands:"Bot commands",settings:"Settings"};return "Sydney Bot | "+(names[p]||"Dashboard");}
-const $=id=>document.getElementById(id);
+const byId=id=>document.getElementById(id);
 let loginGate=document.getElementById('loginGate');
 
 async function signOut(){
@@ -63,19 +63,19 @@ async function auth(){
       return;
     }
 
-    if($("username"))$("username").textContent=data.user.display_name||data.user.username;
-    if($("userTag"))$("userTag").textContent="@"+data.user.username;
-    if($("profileMenuName"))$("profileMenuName").textContent=data.user.display_name||data.user.username;
-    if($("profileMenuTag"))$("profileMenuTag").textContent="@"+data.user.username;
-    if($("userInitial"))$("userInitial").textContent=(data.user.username||"S").slice(0,1).toUpperCase();
+    if(byId("username"))byId("username").textContent=data.user.display_name||data.user.username;
+    if(byId("userTag"))byId("userTag").textContent="@"+data.user.username;
+    if(byId("profileMenuName"))byId("profileMenuName").textContent=data.user.display_name||data.user.username;
+    if(byId("profileMenuTag"))byId("profileMenuTag").textContent="@"+data.user.username;
+    if(byId("userInitial"))byId("userInitial").textContent=(data.user.username||"S").slice(0,1).toUpperCase();
     if(data.user.avatar){
-      if($("avatar")){$("avatar").src=data.user.avatar;$("avatar").hidden=false}
-      if($("userInitial"))$("userInitial").hidden=true;
+      if(byId("avatar")){byId("avatar").src=data.user.avatar;byId("avatar").hidden=false}
+      if(byId("userInitial"))byId("userInitial").hidden=true;
     }
-    if($("authButton")){
-      $("authButton").textContent="Sign out";
-      $("authButton").href="#";
-      $("authButton").onclick=event=>{event.preventDefault();signOut()};
+    if(byId("authButton")){
+      byId("authButton").textContent="Sign out";
+      byId("authButton").href="#";
+      byId("authButton").onclick=event=>{event.preventDefault();signOut()};
     }
 
     loginGate?.remove();
@@ -95,7 +95,7 @@ async function auth(){
   }
 }
 
-const profileMenuButton=$("profileMenuButton"),profileDropdown=$("profileDropdown");
+const profileMenuButton=byId("profileMenuButton"),profileDropdown=byId("profileDropdown");
 if(profileMenuButton&&profileDropdown){
   const closeProfileMenu=()=>{
     profileDropdown.hidden=true;
@@ -110,7 +110,7 @@ if(profileMenuButton&&profileDropdown){
   profileDropdown.addEventListener("click",event=>event.stopPropagation());
   document.addEventListener("click",closeProfileMenu);
   document.addEventListener("keydown",event=>{if(event.key==="Escape")closeProfileMenu()});
-  $("profileSignOut")?.addEventListener("click",signOut);
+  byId("profileSignOut")?.addEventListener("click",signOut);
 }
 
 auth();
