@@ -175,7 +175,7 @@ nav a.active .nav-icon,nav a:hover .nav-icon{color:#b2bbff}
 
 /* Never expose the dashboard while authentication is unresolved. */
 body.auth-pending{min-height:100vh;display:grid;place-items:center}
-body.auth-pending::after{content:'Checking Discord sign-in…';color:#a9bfd4;font:600 12px 'DM Sans',sans-serif;letter-spacing:.3px}
+
 
 /* Fail closed: the dashboard is only visible after a verified session. */
 body:not(.authenticated) .shell{display:none!important}
