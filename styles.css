@@ -148,6 +148,8 @@ nav a.active .nav-icon,nav a:hover .nav-icon{color:#b2bbff}
 [hidden]{display:none!important}
 
 
+/* Keep the sidebar and its account dropdown above the main page. */
+.sidebar{z-index:50}
 /* Keep the account menu above the sidebar and other dashboard layers. */
 .user-row{z-index:30;overflow:visible}
 .profile-actions{z-index:100}
