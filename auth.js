@@ -49,7 +49,9 @@ async function auth(){
       if(params.has("auth")){
         const p=loginGate?.querySelector("p");
         const reason=params.get("reason");
-        if(p)p.textContent=reason?"Discord sign-in failed: "+reason:"Discord returned you to Sydney Bot, but the session could not be verified. Check that you signed in as account 857510735864659968. Then try again.";
+        if(p)p.textContent=reason
+          ?"Discord sign-in failed: "+reason
+          :"Discord returned you to Sydney Bot, but the session could not be verified (HTTP "+response.status+"). "+(data.error||"No valid Sydney session was received. This usually means the session cookie was not saved or could not be read.");
       }
       return;
     }
