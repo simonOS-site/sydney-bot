@@ -45,7 +45,12 @@ async function auth(){
       return;
     }
     if(!response.ok||data.authenticated!==true||data.has_access!==true||!data.user||!data.user.username){
-      return; // Unauthenticated visitors remain on the login page.
+      const params=new URLSearchParams(location.search);
+      if(params.has("auth")){
+        const p=loginGate?.querySelector("p");
+        if(p)p.textContent="Discord returned you to Sydney Bot, but the session could not be verified. Check that you signed in as account 857510735864659968. Then try again.";
+      }
+      return;
     }
 
     if($("username"))$("username").textContent=data.user.display_name||data.user.username;
@@ -67,6 +72,8 @@ async function auth(){
     loginGate=null;
     document.body.classList.remove("auth-pending","login-visible");
     document.body.classList.add("authenticated");
+    document.title="Sydney Bot | Dashboard";
+    if(location.search.includes("auth="))history.replaceState({},document.title,location.pathname);
     window.dispatchEvent(new Event("sydney-auth-ready"));
   }catch(error){
     clearTimeout(timeout);
