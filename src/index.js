@@ -260,6 +260,19 @@ export class SessionCoordinator {
         method: "POST", headers, body: JSON.stringify({ embeds: [brand("SESSION ACTIVE", "**Join up Sydney! Session is active!**", this.env, cfg, 0x2e8b57)], allowed_mentions: { parse: [] } })
       });
       if (!announcement.ok) console.error("Session active announcement failed:", announcement.status);
+      else if (this.env.DB) {
+        try {
+          const posted = await announcement.json();
+          await this.env.DB.prepare("CREATE TABLE IF NOT EXISTS bot_message_logs (message_id TEXT PRIMARY KEY, bot TEXT NOT NULL, guild_id TEXT, guild_name TEXT, channel_id TEXT, channel_name TEXT, author_id TEXT, author_username TEXT, message_content TEXT, embeds_json TEXT, source TEXT, created_at TEXT NOT NULL)").run();
+          const channelResponse = await fetch(API + "/channels/" + s.channel, { headers });
+          const channel = channelResponse.ok ? await channelResponse.json() : {};
+          const guildResponse = await fetch(API + "/guilds/" + s.guild, { headers });
+          const guild = guildResponse.ok ? await guildResponse.json() : {};
+          const activeEmbed = brand("SESSION ACTIVE", "**Join up Sydney! Session is active!**", this.env, cfg, 0x2e8b57);
+          await this.env.DB.prepare("INSERT OR REPLACE INTO bot_message_logs (message_id,bot,guild_id,guild_name,channel_id,channel_name,author_id,author_username,message_content,embeds_json,source,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)")
+            .bind(String(posted.id), "Sydney Bot", s.guild, guild.name || s.guild, s.channel, channel.name || s.channel, null, "Sydney Bot", "", JSON.stringify([activeEmbed]), "slash-command", new Date().toISOString()).run();
+        } catch (error) { console.error("Message log write failed:", error?.message || error); }
+      }
     }
     return reply({ message: reached ? "Vote counted. The target has been reached and the session is active." : "Vote counted: " + count + " / " + s.target + "." });
   }
