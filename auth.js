@@ -14,13 +14,23 @@ function showLogin(message="Sign in with Discord to access the Sydney Bot dashbo
   document.body.innerHTML='<main class="login-gate"><section class="login-card"><div class="brand-mark"><img src="/assets/sydney-logo.png" alt="Sydney Bot"></div><h1>Sydney Bot</h1><p>'+message+'</p><a href="/api/auth/login">Continue with Discord ↗</a></section></main>';
 }
 
+function showRestricted(){
+  document.body.classList.remove("auth-pending","authenticated");
+  document.title="Access restricted | Sydney Bot";
+  document.body.innerHTML='<main class="login-gate"><section class="login-card"><div class="brand-mark"><img src="/assets/sydney-logo.png" alt="Sydney Bot"></div><h1>Access restricted</h1><p>You need Administrator permission in the Sydney Discord server to use this dashboard.</p><a href="/api/auth/logout" onclick="event.preventDefault();fetch(\'/api/auth/logout\',{method:\'POST\',credentials:\'same-origin\'}).finally(()=>location.replace(\'/\'))">Sign out</a></section></main>';
+}
+
 async function auth(){
   document.body.classList.add("auth-pending");
   document.body.classList.remove("authenticated");
   try{
     const response=await fetch("/api/auth/me",{credentials:"same-origin",cache:"no-store"});
     const data=await response.json().catch(()=>({}));
-    if(!response.ok||data.authenticated!==true||!data.user||!data.user.username){
+    if(data.authenticated===true&&data.has_access===false){
+      showRestricted();
+      return;
+    }
+    if(!response.ok||data.authenticated!==true||data.has_access!==true||!data.user||!data.user.username){
       showLogin();
       return;
     }
