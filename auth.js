@@ -4,7 +4,8 @@ const compactLayout=(()=>{try{return localStorage.getItem("sydneybot-compact")==
 document.documentElement.dataset.theme=savedTheme==="system"?(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):savedTheme;
 document.documentElement.dataset.accent=savedAccent;
 if(compactLayout)document.body.classList.add("compact-layout");
-function currentPageTitle(){const p=location.pathname.replace(/\\/$/,"").split("/").pop().replace(/\\.html$/i,"");const names={overview:"Overview",embeds:"Embeds",commands:"Bot commands",settings:"Settings"};return "Sydney Bot | "+(names[p]||"Dashboard");}\nconst $=id=>document.getElementById(id);
+function currentPageTitle(){const p=location.pathname.replace(/\/+$/, "").split("/").pop().replace(/\.html$/i, "");const names={overview:"Overview",embeds:"Embeds",commands:"Bot commands",settings:"Settings"};return "Sydney Bot | "+(names[p]||"Dashboard");}
+const $=id=>document.getElementById(id);
 let loginGate=document.getElementById('loginGate');
 
 async function signOut(){
