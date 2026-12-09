@@ -113,3 +113,5 @@ nav a.active,nav a:hover{background:rgba(88,101,242,.14);color:#b2bbff;box-shado
   .p-fields{grid-template-columns:1fr}
   .p-field.full{grid-column:auto}
 }
+
+@media(max-width:760px){.brand>span:last-child{display:none}}
