@@ -146,3 +146,27 @@ nav a.active .nav-icon,nav a:hover .nav-icon{color:#b2bbff}
 
 /* Respect the HTML hidden attribute for fallback avatars and menus. */
 [hidden]{display:none!important}
+
+
+/* Keep the account menu above the sidebar and other dashboard layers. */
+.user-row{z-index:30;overflow:visible}
+.profile-actions{z-index:100}
+.profile-menu{position:relative;z-index:101;display:grid;place-items:center;line-height:1}
+.profile-dropdown{
+  position:absolute;
+  right:0;
+  bottom:calc(100% + 9px);
+  width:210px;
+  min-height:110px;
+  padding:14px;
+  background:#10263d;
+  border:1px solid #45627e;
+  border-radius:10px;
+  box-shadow:0 16px 38px rgba(0,0,0,.48);
+  color:#f3f7fb;
+  z-index:9999;
+  display:grid;
+  gap:7px;
+}
+.profile-dropdown[hidden]{display:none!important}
+.profile-dropdown>button{cursor:pointer}
