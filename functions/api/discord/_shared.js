@@ -2,20 +2,21 @@ import {json,readSession,refresh,discordUser} from "../_auth.js";
 export const SYDNEY_GUILD_ID = "1563054035961913504";
 const OWNER_USER_ID = "857510735864659968";
 const ADMINISTRATOR = 8n;
-
+const GUILD_CHECK_BATCH = 15;
 function isAdmin(g){try{return Boolean(g&&(BigInt(g.permissions||"0")&ADMINISTRATOR)===ADMINISTRATOR)}catch{return false}}
-export async function listAccessibleGuilds(session,env,userId){
+export async function listAccessibleGuilds(session,env,userId,offset=0){
   if(!env.DISCORD_BOT_TOKEN)throw Error("Bot token is not configured in Pages secrets.");
-  const [userGuilds,botResponse]=await Promise.all([
-    discordUser("/users/@me/guilds",session.access_token),
-    fetch("https://discord.com/api/v10/users/@me/guilds?limit=200",{headers:{Authorization:"Bot "+env.DISCORD_BOT_TOKEN}})
-  ]);
-  if(!botResponse.ok)throw Error("Could not retrieve the servers where Sydney Bot is installed. Check the bot token.");
-  const botGuilds=await botResponse.json();
-  const accessibleUserGuilds=new Map(userGuilds.filter(isAdmin).map(g=>[g.id,g]));
-  return botGuilds
-    .filter(g=>userId===OWNER_USER_ID||accessibleUserGuilds.has(g.id))
-    .map(g=>({id:g.id,name:g.name,icon:g.icon||null}));
+  const userGuilds=await discordUser("/users/@me/guilds",session.access_token);
+  const candidates=userGuilds.filter(g=>userId===OWNER_USER_ID||isAdmin(g));
+  const start=Math.max(0,Math.min(Number(offset)||0,candidates.length));
+  const batch=candidates.slice(start,start+GUILD_CHECK_BATCH);
+  const checks=await Promise.all(batch.map(async g=>{
+    const response=await fetch("https://discord.com/api/v10/guilds/"+g.id,{headers:{Authorization:"Bot "+env.DISCORD_BOT_TOKEN}});
+    if(!response.ok)return null;
+    const botGuild=await response.json();
+    return {id:g.id,name:botGuild.name||g.name,icon:botGuild.icon||g.icon||null};
+  }));
+  return {guilds:checks.filter(Boolean),next_offset:start+GUILD_CHECK_BATCH<candidates.length?start+GUILD_CHECK_BATCH:null};
 }
 export async function requireAdmin(request,env){
   let s=await readSession(request,env.SESSION_SECRET);
