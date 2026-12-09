@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id);
-let loginGate;
+let loginGate=document.getElementById('loginGate');
 
 async function signOut(){
   try{
