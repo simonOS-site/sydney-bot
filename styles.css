@@ -115,3 +115,21 @@ nav a.active,nav a:hover{background:rgba(88,101,242,.14);color:#b2bbff;box-shado
 }
 
 @media(max-width:760px){.brand>span:last-child{display:none}}
+
+
+/* Shared AV-style dashboard details for Sydney's secondary pages. */
+.form-section select{
+  width:100%;
+  margin-top:8px;
+  background:#091a2b;
+  border:1px solid #2c455e;
+  border-radius:7px;
+  color:#edf3f8;
+  padding:10px 11px;
+  font:11px "DM Sans",sans-serif;
+  outline:none;
+}
+.form-section select:focus{border-color:#7584ff}
+.top-actions{display:flex;align-items:center;gap:14px}
+.secure-label{font-size:9px;letter-spacing:.8px;color:#9cb2c7;display:flex;align-items:center;gap:7px}
+.secure-label i{width:6px;height:6px;border-radius:50%;background:#58d69a}
