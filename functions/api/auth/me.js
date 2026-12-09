@@ -25,7 +25,7 @@ export async function onRequestGet({request,env}){
 
     const updatedCookie=sessionCookie(await seal(session,env.SESSION_SECRET));
     if(!isOwner&&!isAdmin){
-      return json({authenticated:true,has_access:false},{status:403,headers:{"Set-Cookie":updatedCookie}});
+      return json({authenticated:true,has_access:false},403,{"Set-Cookie":updatedCookie});
     }
 
     return json({
