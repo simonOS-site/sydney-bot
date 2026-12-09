@@ -10,7 +10,7 @@ async function signOut(){
 }
 
 function showLogin(message="Sign in with Discord to access the Sydney Bot dashboard.") {
-  document.body.classList.remove("authenticated");
+  document.body.classList.remove("authenticated","auth-pending");
   document.body.classList.add("login-visible");
   document.title="Sign in | Sydney Bot";
   if(!loginGate){
