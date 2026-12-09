@@ -1,4 +1,4 @@
-import {json,readSession,refresh,discordUser} from "../_auth.js";
+import {json,readSession,refresh,discordUser,seal,sessionCookie} from "../_auth.js";
 import {SYDNEY_GUILD_ID} from "../discord/_shared.js";
 
 const OWNER_USER_ID="857510735864659968";
@@ -23,8 +23,9 @@ export async function onRequestGet({request,env}){
       }
     }
 
+    const updatedCookie=sessionCookie(await seal(session,env.SESSION_SECRET));
     if(!isOwner&&!isAdmin){
-      return json({authenticated:true,has_access:false},403);
+      return json({authenticated:true,has_access:false},{status:403,headers:{"Set-Cookie":updatedCookie}});
     }
 
     return json({
@@ -37,7 +38,7 @@ export async function onRequestGet({request,env}){
           ?"https://cdn.discordapp.com/avatars/"+user.id+"/"+user.avatar+".png?size=128"
           :null
       }
-    });
+    },200,{"Set-Cookie":updatedCookie});
   }catch(error){
     return json({authenticated:false,error:error.message},401);
   }
