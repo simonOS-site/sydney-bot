@@ -42,6 +42,22 @@ async function discord(env, path, method = "GET", body) {
   const raw = await res.text();
   const data = raw ? JSON.parse(raw) : null;
   if (!res.ok) throw new Error(data?.message || "Discord API error " + res.status);
+  if (method === "POST" && /^\\/channels\\/\\d{17,20}\\/messages$/.test(path) && data?.id && env.DB) {
+    try {
+      await env.DB.prepare("CREATE TABLE IF NOT EXISTS bot_message_logs (message_id TEXT PRIMARY KEY, bot TEXT NOT NULL, guild_id TEXT, guild_name TEXT, channel_id TEXT, channel_name TEXT, author_id TEXT, author_username TEXT, message_content TEXT, embeds_json TEXT, source TEXT, created_at TEXT NOT NULL)").run();
+      const channelId = path.split("/")[2];
+      const channelResponse = await fetch(API + "/channels/" + channelId, { headers: { Authorization: "Bot " + env.DISCORD_BOT_TOKEN } });
+      const channel = channelResponse.ok ? await channelResponse.json() : {};
+      let guild = {};
+      if (channel.guild_id) {
+        const guildResponse = await fetch(API + "/guilds/" + channel.guild_id, { headers: { Authorization: "Bot " + env.DISCORD_BOT_TOKEN } });
+        if (guildResponse.ok) guild = await guildResponse.json();
+      }
+      const payload = body && typeof body === "object" ? body : {};
+      await env.DB.prepare("INSERT OR REPLACE INTO bot_message_logs (message_id,bot,guild_id,guild_name,channel_id,channel_name,author_id,author_username,message_content,embeds_json,source,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)")
+        .bind(String(data.id), "Sydney Bot", channel.guild_id || null, guild.name || null, channelId, channel.name || null, null, "Sydney Bot", String(payload.content || ""), JSON.stringify(payload.embeds || []), "slash-command", new Date().toISOString()).run();
+    } catch (error) { console.error("Message log write failed:", error?.message || error); }
+  }
   return data;
 }
 function brand(title, description, env, cfg = {}, color = 0x17365d) {
